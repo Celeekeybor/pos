@@ -1,0 +1,322 @@
+:root {
+    --sidebar-width: 280px;
+    --top-navbar-height: 70px;
+    --primary-green: #2ecc71;
+    --primary-purple: #9b59b6;
+    --dark-color: #2c3e50;
+    --light-green: #d5f4e6;
+    --light-purple: #e8daef;
+    --sidebar-bg: var(--dark-color);
+    --sidebar-color: #ffffff;
+    --sidebar-hover: var(--primary-purple);
+    --header-bg: var(--primary-green);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    overflow-x: hidden;
+    color: #333;
+}
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar Styles - Green and Purple Theme */
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--sidebar-bg);
+    color: var(--sidebar-color);
+    position: fixed;
+    height: 100vh;
+    z-index: 1000;
+    transition: all 0.3s ease;
+    box-shadow: 3px 0 15px rgba(0,0,0,0.1);
+}
+
+.sidebar-header {
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding: 1.5rem 1rem;
+    text-align: center;
+}
+
+.sidebar-header h5 {
+    font-weight: 600;
+    margin: 0;
+    color: white;
+}
+
+.sidebar-menu {
+    padding: 1.5rem 0;
+}
+
+.sidebar-item {
+    margin: 0.3rem 0;
+}
+
+.sidebar-link {
+    color: var(--sidebar-color);
+    text-decoration: none;
+    padding: 0.9rem 1.5rem;
+    display: flex;
+    align-items: center;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    border-left: 4px solid transparent;
+}
+
+.sidebar-link:hover {
+    background-color: var(--sidebar-hover);
+    color: white;
+    border-left-color: var(--primary-green);
+}
+
+.sidebar-item.active .sidebar-link {
+    background-color: var(--primary-purple);
+    color: white;
+    border-left-color: var(--primary-green);
+}
+
+.sidebar-footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding: 1rem;
+    text-align: center;
+}
+
+.sidebar-footer small {
+    color: rgba(255,255,255,0.7);
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    margin-left: var(--sidebar-width);
+    transition: all 0.3s ease;
+}
+
+.top-navbar {
+    height: var(--top-navbar-height);
+    background-color: var(--header-bg);
+    box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+    padding: 0 1.5rem;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.4rem;
+}
+
+/* Stats Cards */
+.stat-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.stat-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.bg-primary { background: linear-gradient(135deg, var(--primary-green), #27ae60) !important; }
+.bg-success { background: linear-gradient(135deg, var(--primary-purple), #8e44ad) !important; }
+.bg-info { background: linear-gradient(135deg, #3498db, #2980b9) !important; }
+.bg-warning { background: linear-gradient(135deg, #f39c12, #e67e22) !important; }
+
+.stat-card .card-body {
+    padding: 1.5rem;
+}
+
+.stat-card h6 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+    opacity: 0.9;
+}
+
+.stat-card h3 {
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.stat-card .badge {
+    font-size: 0.7rem;
+    padding: 0.35rem 0.65rem;
+    border-radius: 20px;
+}
+
+/* Cards */
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    margin-bottom: 1.5rem;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+}
+
+.card-header {
+    border-bottom: 1px solid #eee;
+    background-color: white;
+    border-radius: 12px 12px 0 0 !important;
+    padding: 1.25rem 1.5rem;
+    font-weight: 600;
+}
+
+.card-title {
+    margin-bottom: 0;
+    color: var(--dark-color);
+    font-weight: 600;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+    padding: 0.6rem 1.2rem;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-green), #27ae60);
+    border: none;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #27ae60, #219653);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(46, 204, 113, 0.3);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, var(--primary-purple), #8e44ad);
+    border: none;
+}
+
+.btn-info {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    border: none;
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, #f39c12, #e67e22);
+    border: none;
+}
+
+/* List group */
+.list-group-item {
+    border: none;
+    border-bottom: 1px solid #f1f1f1;
+    padding: 1rem 1.25rem;
+    transition: background-color 0.2s ease;
+}
+
+.list-group-item:last-child {
+    border-bottom: none;
+}
+
+.list-group-item:hover {
+    background-color: #f9f9f9;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .sidebar {
+        margin-left: -var(--sidebar-width);
+        width: var(--sidebar-width);
+    }
+    
+    .main-content {
+        margin-left: 0;
+    }
+    
+    .sidebar.active {
+        margin-left: 0;
+    }
+    
+    .main-content.sidebar-collapsed {
+        margin-left: 0;
+    }
+    
+    .stat-card {
+        margin-bottom: 1rem;
+    }
+}
+
+/* Utilities */
+.chart-placeholder {
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+}
+
+.text-purple {
+    color: var(--primary-purple) !important;
+}
+
+.text-green {
+    color: var(--primary-green) !important;
+}
+
+.bg-light-green {
+    background-color: var(--light-green) !important;
+}
+
+.bg-light-purple {
+    background-color: var(--light-purple) !important;
+}
+
+/* Custom scrollbar for sidebar */
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: rgba(255,255,255,0.1);
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: var(--primary-purple);
+    border-radius: 3px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-green);
+}
+
+
+
+
+.btn-green {
+    background: linear-gradient(135deg, var(--primary-green), #27ae60);
+    color: white;
+    border: none;
+}
+
+.btn-green:hover {
+    background: linear-gradient(135deg, #27ae60, #219653);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.btn-purple {
+    background: linear-gradient(135deg, var(--primary-purple), #8e44ad);
+    color: white;
+    border: none;
+}
+
+.btn-purple:hover {
+    background: linear-gradient(135deg, #8e44ad, #7d3c98);
+    color: white;
+    transform: translateY(-2px);
+}
